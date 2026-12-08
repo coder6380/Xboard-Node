@@ -4,7 +4,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/cedar2025/xboard-node/internal/model"
+	"xboard-node/internal/model"
 )
 
 func NeedsGeoIPRules(rules []model.CustomRouteRule) bool {

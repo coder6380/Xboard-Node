@@ -6,10 +6,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/cedar2025/xboard-node/internal/config"
-	"github.com/cedar2025/xboard-node/internal/controlplane"
-	"github.com/cedar2025/xboard-node/internal/kernel"
-	"github.com/cedar2025/xboard-node/internal/model"
+	"xboard-node/internal/config"
+	"xboard-node/internal/controlplane"
+	"xboard-node/internal/kernel"
+	"xboard-node/internal/model"
 )
 
 // retryKernel 模拟配置重载及备用启动失败。

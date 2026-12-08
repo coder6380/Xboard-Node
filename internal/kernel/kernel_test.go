@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/cedar2025/xboard-node/internal/model"
+	"xboard-node/internal/model"
 )
 
 func TestUserDiff(t *testing.T) {

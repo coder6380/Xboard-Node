@@ -4,10 +4,10 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/cedar2025/xboard-node/internal/config"
-	"github.com/cedar2025/xboard-node/internal/model"
-	"github.com/cedar2025/xboard-node/internal/nlog"
-	"github.com/cedar2025/xboard-node/internal/panel"
+	"xboard-node/internal/config"
+	"xboard-node/internal/model"
+	"xboard-node/internal/nlog"
+	"xboard-node/internal/panel"
 )
 
 // MachinePanelControlPlane implements ControlPlane for a single node running

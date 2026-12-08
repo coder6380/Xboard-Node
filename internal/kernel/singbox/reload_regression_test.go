@@ -14,9 +14,9 @@ import (
 	"github.com/sagernet/sing-box/option"
 	"github.com/sagernet/sing/service"
 
-	"github.com/cedar2025/xboard-node/internal/config"
-	"github.com/cedar2025/xboard-node/internal/kernel"
-	"github.com/cedar2025/xboard-node/internal/model"
+	"xboard-node/internal/config"
+	"xboard-node/internal/kernel"
+	"xboard-node/internal/model"
 )
 
 // reloadTestInbound 模拟不支持用户热更新的入站。

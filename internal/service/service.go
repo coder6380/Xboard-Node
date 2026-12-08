@@ -13,16 +13,16 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/cedar2025/xboard-node/internal/cert"
-	"github.com/cedar2025/xboard-node/internal/config"
-	"github.com/cedar2025/xboard-node/internal/controlplane"
-	"github.com/cedar2025/xboard-node/internal/kernel"
-	"github.com/cedar2025/xboard-node/internal/kernel/singbox"
-	"github.com/cedar2025/xboard-node/internal/limiter"
-	"github.com/cedar2025/xboard-node/internal/model"
-	"github.com/cedar2025/xboard-node/internal/monitor"
-	"github.com/cedar2025/xboard-node/internal/nlog"
-	"github.com/cedar2025/xboard-node/internal/tracker"
+	"xboard-node/internal/cert"
+	"xboard-node/internal/config"
+	"xboard-node/internal/controlplane"
+	"xboard-node/internal/kernel"
+	"xboard-node/internal/kernel/singbox"
+	"xboard-node/internal/limiter"
+	"xboard-node/internal/model"
+	"xboard-node/internal/monitor"
+	"xboard-node/internal/nlog"
+	"xboard-node/internal/tracker"
 )
 
 type Service struct {

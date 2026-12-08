@@ -15,7 +15,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/cedar2025/xboard-node/internal/config"
+	"xboard-node/internal/config"
 )
 
 // TestConfigHealthPortMatchesFirstInstance 验证多实例及旧版配置的端口选择。
@@ -621,7 +621,7 @@ func TestRunConfigInitClearsHealthPortWhenReplacingNonFirstInstance(t *testing.T
 	if err != nil {
 		t.Fatalf("ReadFile credentials: %v", err)
 	}
-	for _, line := range strings.Split(strings.TrimSpace(string(credData)), "\n") {
+	for line := range strings.SplitSeq(strings.TrimSpace(string(credData)), "\n") {
 		if k, v, ok := strings.Cut(strings.TrimSpace(line), "="); ok {
 			t.Setenv(k, v)
 		}
@@ -672,18 +672,28 @@ func TestPanelFlagAcceptedAndPanelURLRejected(t *testing.T) {
 		t.Fatal("expected runConfigInit to reject --panel-url")
 	}
 
-	if gotPanel, gotID, err := parseRemoveTargetArgs([]string{"--panel", "https://panel.example.com", "--node-id", "1"}, "--node-id", "-n", "usage: xbctl bind remove-node --panel URL --node-id ID"); err != nil || gotPanel != "https://panel.example.com" || gotID != 1 {
-		t.Fatalf("parseRemoveTargetArgs(node, --panel) = (%q, %d, %v)", gotPanel, gotID, err)
-	}
-	if _, _, err := parseRemoveTargetArgs([]string{"--panel-url", "https://panel.example.com", "--node-id", "1"}, "--node-id", "-n", "usage: xbctl bind remove-node --panel URL --node-id ID"); err == nil {
-		t.Fatal("expected parseRemoveTargetArgs(node) to reject --panel-url")
+	var gotPanel string
+	var gotNodeID, gotMachineID int
+	deps := bindDeps{
+		root: func(string) error { return nil },
+		remove: func(panel string, nodeID, machineID int, _ string) error {
+			gotPanel, gotNodeID, gotMachineID = panel, nodeID, machineID
+			return nil
+		},
 	}
 
-	if gotPanel, gotID, err := parseRemoveTargetArgs([]string{"--panel", "https://panel.example.com", "--machine-id", "2"}, "--machine-id", "", "usage: xbctl bind remove-machine --panel URL --machine-id ID"); err != nil || gotPanel != "https://panel.example.com" || gotID != 2 {
-		t.Fatalf("parseRemoveTargetArgs(machine, --panel) = (%q, %d, %v)", gotPanel, gotID, err)
+	if err := executeStandaloneCmd(newBindRemoveNodeCmd("remove-node", "", deps), []string{"--panel", "https://panel.example.com", "--node-id", "1"}); err != nil || gotPanel != "https://panel.example.com" || gotNodeID != 1 {
+		t.Fatalf("bind remove-node(--panel) = (%q, %d, %v)", gotPanel, gotNodeID, err)
 	}
-	if _, _, err := parseRemoveTargetArgs([]string{"--panel-url", "https://panel.example.com", "--machine-id", "2"}, "--machine-id", "", "usage: xbctl bind remove-machine --panel URL --machine-id ID"); err == nil {
-		t.Fatal("expected parseRemoveTargetArgs(machine) to reject --panel-url")
+	if err := executeStandaloneCmd(newBindRemoveNodeCmd("remove-node", "", deps), []string{"--panel-url", "https://panel.example.com", "--node-id", "1"}); err == nil {
+		t.Fatal("expected bind remove-node to reject --panel-url")
+	}
+
+	if err := executeStandaloneCmd(newBindRemoveMachineCmd("remove-machine", "", deps), []string{"--panel", "https://panel.example.com", "--machine-id", "2"}); err != nil || gotPanel != "https://panel.example.com" || gotMachineID != 2 {
+		t.Fatalf("bind remove-machine(--panel) = (%q, %d, %v)", gotPanel, gotMachineID, err)
+	}
+	if err := executeStandaloneCmd(newBindRemoveMachineCmd("remove-machine", "", deps), []string{"--panel-url", "https://panel.example.com", "--machine-id", "2"}); err == nil {
+		t.Fatal("expected bind remove-machine to reject --panel-url")
 	}
 }
 

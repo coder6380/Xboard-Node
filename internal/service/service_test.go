@@ -7,13 +7,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/cedar2025/xboard-node/internal/cert"
-	"github.com/cedar2025/xboard-node/internal/config"
-	"github.com/cedar2025/xboard-node/internal/controlplane"
-	"github.com/cedar2025/xboard-node/internal/kernel"
-	"github.com/cedar2025/xboard-node/internal/limiter"
-	"github.com/cedar2025/xboard-node/internal/model"
 	"golang.org/x/time/rate"
+	"xboard-node/internal/cert"
+	"xboard-node/internal/config"
+	"xboard-node/internal/controlplane"
+	"xboard-node/internal/kernel"
+	"xboard-node/internal/limiter"
+	"xboard-node/internal/model"
 )
 
 type fakeKernel struct {

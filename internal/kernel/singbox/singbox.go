@@ -21,10 +21,10 @@ import (
 	"github.com/sagernet/sing/service"
 	"golang.org/x/time/rate"
 
-	"github.com/cedar2025/xboard-node/internal/config"
-	"github.com/cedar2025/xboard-node/internal/kernel"
-	"github.com/cedar2025/xboard-node/internal/model"
-	"github.com/cedar2025/xboard-node/internal/nlog"
+	"xboard-node/internal/config"
+	"xboard-node/internal/kernel"
+	"xboard-node/internal/model"
+	"xboard-node/internal/nlog"
 )
 
 // drainTimeout is how long stop() waits for in-flight connections to finish

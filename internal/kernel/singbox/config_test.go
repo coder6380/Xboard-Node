@@ -10,10 +10,10 @@ import (
 	"github.com/sagernet/sing-box/option"
 	singJSON "github.com/sagernet/sing/common/json"
 
-	"github.com/cedar2025/xboard-node/internal/config"
-	"github.com/cedar2025/xboard-node/internal/kernel"
-	"github.com/cedar2025/xboard-node/internal/model"
-	"github.com/cedar2025/xboard-node/internal/panel"
+	"xboard-node/internal/config"
+	"xboard-node/internal/kernel"
+	"xboard-node/internal/model"
+	"xboard-node/internal/panel"
 )
 
 var testUsersPanel = []panel.User{

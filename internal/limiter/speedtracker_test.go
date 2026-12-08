@@ -6,8 +6,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/cedar2025/xboard-node/internal/model"
 	"golang.org/x/time/rate"
+	"xboard-node/internal/model"
 )
 
 func TestSpeedTracker_UpdateBuckets(t *testing.T) {

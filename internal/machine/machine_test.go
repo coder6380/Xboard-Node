@@ -13,10 +13,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/cedar2025/xboard-node/internal/config"
-	"github.com/cedar2025/xboard-node/internal/controlplane"
-	"github.com/cedar2025/xboard-node/internal/panel"
 	"github.com/gorilla/websocket"
+	"xboard-node/internal/config"
+	"xboard-node/internal/controlplane"
+	"xboard-node/internal/panel"
 )
 
 func TestFinishNodeAllowsRediscovery(t *testing.T) {

@@ -9,8 +9,8 @@ import (
 	"io"
 	"sort"
 
-	"github.com/cedar2025/xboard-node/internal/model"
 	"golang.org/x/time/rate"
+	"xboard-node/internal/model"
 )
 
 // TLSCert holds PEM-encoded TLS certificate material.

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/cedar2025/xboard-node/internal/config"
+	"xboard-node/internal/config"
 )
 
 func TestConfigInitSecondInstanceClearsDuplicateHealthPort(t *testing.T) {

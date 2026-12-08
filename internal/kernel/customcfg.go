@@ -6,8 +6,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/cedar2025/xboard-node/internal/nlog"
 	"gopkg.in/yaml.v3"
+	"xboard-node/internal/nlog"
 )
 
 // LoadCustomConfig reads a custom config file (JSON or YAML) and returns it

@@ -11,12 +11,12 @@ import (
 	"testing"
 	"time"
 
-	"github.com/cedar2025/xboard-node/internal/config"
-	"github.com/cedar2025/xboard-node/internal/kernel"
-	"github.com/cedar2025/xboard-node/internal/model"
 	"github.com/sagernet/sing-box/adapter"
 	singM "github.com/sagernet/sing/common/metadata"
 	"golang.org/x/time/rate"
+	"xboard-node/internal/config"
+	"xboard-node/internal/kernel"
+	"xboard-node/internal/model"
 )
 
 func TestSingBoxProtocols(t *testing.T) {

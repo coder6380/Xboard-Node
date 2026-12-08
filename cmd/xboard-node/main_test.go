@@ -14,7 +14,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/cedar2025/xboard-node/internal/config"
+	"xboard-node/internal/config"
 )
 
 // TestSignalLifecycleDuringReload 验证重载取消旧周期后信号仍能启动退出保护。

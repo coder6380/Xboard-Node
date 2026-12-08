@@ -16,10 +16,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/cedar2025/xboard-node/internal/config"
-	"github.com/cedar2025/xboard-node/internal/machine"
-	"github.com/cedar2025/xboard-node/internal/nlog"
-	"github.com/cedar2025/xboard-node/internal/service"
+	"xboard-node/internal/config"
+	"xboard-node/internal/machine"
+	"xboard-node/internal/nlog"
+	"xboard-node/internal/service"
 )
 
 var (

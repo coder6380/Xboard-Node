@@ -28,9 +28,9 @@ import (
 	"github.com/libdns/cloudflare"
 	"golang.org/x/net/idna"
 
-	"github.com/cedar2025/xboard-node/internal/config"
-	"github.com/cedar2025/xboard-node/internal/kernel"
-	"github.com/cedar2025/xboard-node/internal/nlog"
+	"xboard-node/internal/config"
+	"xboard-node/internal/kernel"
+	"xboard-node/internal/nlog"
 )
 
 const sharedStorageSyncInterval = 30 * time.Second

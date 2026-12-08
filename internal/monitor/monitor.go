@@ -6,12 +6,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/cedar2025/xboard-node/internal/nlog"
 	"github.com/shirou/gopsutil/v4/cpu"
 	"github.com/shirou/gopsutil/v4/disk"
 	"github.com/shirou/gopsutil/v4/load"
 	"github.com/shirou/gopsutil/v4/mem"
 	"github.com/shirou/gopsutil/v4/net"
+	"xboard-node/internal/nlog"
 )
 
 var startTime = time.Now()

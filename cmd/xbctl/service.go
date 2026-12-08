@@ -115,7 +115,7 @@ func manageServiceWith(backendFunc func() (string, error), geteuid func() int, r
 // credentialEnvironment 将凭据作为数据解析，拒绝无效键及多行注入。
 func credentialEnvironment(data []byte) ([]string, error) {
 	var result []string
-	for _, line := range strings.Split(string(data), "\n") {
+	for line := range strings.SplitSeq(string(data), "\n") {
 		if line == "" || strings.HasPrefix(line, "#") {
 			continue
 		}

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/cedar2025/xboard-node/internal/model"
+	"xboard-node/internal/model"
 )
 
 // TestOutboundServersConversion 验证单服务器转换及无法无损转换时的拒绝行为。

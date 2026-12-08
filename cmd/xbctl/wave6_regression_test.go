@@ -3,10 +3,11 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
-	"github.com/cedar2025/xboard-node/internal/config"
 	"gopkg.in/yaml.v3"
+	"xboard-node/internal/config"
 )
 
 func TestSanitizeEnvKey(t *testing.T) {
@@ -123,13 +124,7 @@ func TestConfigInit_TrimsInputs(t *testing.T) {
 	if err != nil {
 		t.Fatalf("parse credentials: %v", err)
 	}
-	found := false
-	for _, line := range lines {
-		if line == inst.Panel.TokenEnv+"=supersecret" {
-			found = true
-			break
-		}
-	}
+	found := slices.Contains(lines, inst.Panel.TokenEnv+"=supersecret")
 	if !found {
 		t.Errorf("expected clean token in credentials, got: %s", string(credData))
 	}

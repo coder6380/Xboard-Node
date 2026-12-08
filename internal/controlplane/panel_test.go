@@ -8,9 +8,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/cedar2025/xboard-node/internal/config"
-	"github.com/cedar2025/xboard-node/internal/model"
-	panelapi "github.com/cedar2025/xboard-node/internal/panel"
+	"xboard-node/internal/config"
+	"xboard-node/internal/model"
+	panelapi "xboard-node/internal/panel"
 )
 
 func TestPanelControlPlaneInitialRejectsInvalidCustomOutbounds(t *testing.T) {

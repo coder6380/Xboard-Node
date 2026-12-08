@@ -7,7 +7,7 @@ import (
 	"testing"
 
 	"github.com/caddyserver/certmagic"
-	"github.com/cedar2025/xboard-node/internal/config"
+	"xboard-node/internal/config"
 )
 
 // TestSharedACMEStorage 验证同域共享证书且节点 PEM 互不覆盖。

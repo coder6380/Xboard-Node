@@ -11,8 +11,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/cedar2025/xboard-node/internal/nlog"
 	"github.com/gorilla/websocket"
+	"xboard-node/internal/nlog"
 )
 
 // WSEvent types

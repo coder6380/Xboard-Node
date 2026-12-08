@@ -5,8 +5,8 @@ import (
 	"sync"
 	"sync/atomic"
 
-	"github.com/cedar2025/xboard-node/internal/model"
 	"golang.org/x/time/rate"
+	"xboard-node/internal/model"
 )
 
 // SpeedTrackerLogCallback is called when bucket updates occur.
